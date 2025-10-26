@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT導入補助金2025チェックシート</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        body {
+            font-family: 'メイリオ', 'Meiryo', 'Verdana', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 3px solid rgb(0, 98, 194);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin: 0 0 10px 0;
+            font-weight: 700;
+        }
+
+        .hero-banner {
+            width: 100%;
+            max-width: 800px;
+            height: 200px;
+            margin: 20px auto;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+            border: 2px solid rgb(0, 98, 194);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgb(0, 98, 194);
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-title {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.6em;
+            opacity: 0.8;
+        }
+
+        .version {
+            background: #f0f2f5;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .links-section {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .links-section h4 {
+            margin: 0 0 10px 0;
+            color: rgb(0, 98, 194);
+        }
+
+        .links-section a {
+            display: inline-block;
+            margin: 5px 15px;
+            color: rgb(0, 98, 194);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border: 2px solid rgb(0, 98, 194);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .links-section a:hover {
+            background: rgb(0, 98, 194);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 98, 194, 0.3);
+        }
+
+        .links-section a.email-link {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .email-copied {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgb(0, 98, 194);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            z-index: 10000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: fadeInOut 2s ease;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+        }
+
+        .excel-export-btn {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+            transition: all 0.3s ease;
+            display: block;
+            margin: 20px auto;
+            font-family: 'メイリオ', 'Meiryo', 'Verdana', sans-serif;
+        }
+
+        .excel-export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4);
+        }
+
+        .excel-export-btn:active {
+            transform: translateY(0);
+        }
+
+        .section {
+            background: #fff;
+            margin-bottom: 25px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid rgb(0, 98, 194);
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h3 {
+            color: #555;
+            margin: 20px 0 15px 0;
+            font-size: 1.1em;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .checklist-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+
+        .checklist-item:hover {
+            background: #f0f2f5;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .checklist-item label {
+            display: flex;
+            align-items: flex-start;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            margin-right: 12px;
+            margin-top: 3px;
+            transform: scale(1.2);
+            accent-color: rgb(0, 98, 194);
+        }
+
+        .item-content {
+            flex: 1;
+        }
+
+        .item-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .judgment-result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .result-excellent {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .result-warning {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.3);
+        }
+
+        .result-error {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.3);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, rgb(0, 98, 194), #667eea);
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .tab-nav {
+            display: flex;
+            margin-bottom: 30px;
+            background: #f0f2f5;
+            border-radius: 10px;
+            padding: 5px;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: 'メイリオ', 'Meiryo', 'Verdana', sans-serif;
+        }
+
+        .tab-button.active {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            color: rgb(0, 98, 194);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .checklist-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.8em;
+        }
+
+        .checklist-table th,
+        .checklist-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .checklist-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .checklist-table .no-col {
+            width: 50px;
+            text-align: center;
+        }
+
+        .checklist-table .check-col {
+            width: 60px;
+            text-align: center;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #eee;
+        }
+
+        .en-num {
+            font-family: 'Verdana', sans-serif;
+        }
+
+        .icon {
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                margin: 0;
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .tab-nav {
+                flex-direction: column;
+            }
+            
+            .tab-button {
+                margin-bottom: 5px;
+            }
+
+            .checklist-table {
+                font-size: 0.7em;
+            }
+
+            .links-section a {
+                display: block;
+                margin: 5px 0;
+            }
+
+            .hero-banner {
+                height: 150px;
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>★<span class="en-num">IT</span>導入補助金<span class="en-num">2025</span>チェックシート★</h1>
+        </div>
+
+        <div class="hero-banner">
+            <div class="hero-title"><span class="en-num">IT</span>導入補助金<span class="en-num">2025</span></div>
+            <div class="hero-subtitle">サービス等生産性向上<span class="en-num">IT</span>導入支援事業</div>
+        </div>
+
+        <div class="version">
+            📅 <span class="en-num">2024/9/26</span> 初版
+        </div>
+
+        <div class="links-section">
+            <h4>関連リンク</h4>
+            <a href="https://it-shien.smrj.go.jp/" target="_blank" rel="noopener noreferrer">
+                <span class="en-num">IT</span>導入補助金<span class="en-num">2025</span>公式サイト
+            </a>
+            <a href="https://portal.shinsei.it-shien.smrj.go.jp/" target="_blank" rel="noopener noreferrer">
+                <span class="en-num">IT</span>導入補助金<span class="en-num">2025</span>申請マイページログイン
+            </a>
+            <a href="javascript:void(0);" class="email-link" onclick="copyEmailAndNotify()">
+                📩コニカミノルタ補助金担当へ問合せ<br>
+                <span style="font-size: 0.85em; opacity: 0.9;">(クリックでメールアドレスをコピー)</span>
+            </a>
+        </div>
+
+        <div class="tab-nav">
+            <button class="tab-button active" onclick="showTab('requirements')">
+                📋 申請要件確認編
+            </button>
+            <button class="tab-button" onclick="showTab('application')">
+                📝 交付申請内容入力編
+            </button>
+        </div>
+
+        <!-- 申請要件確認編 -->
+        <div id="requirements" class="tab-content active">
+            <button class="excel-export-btn" onclick="exportToExcel('requirements')">
+                📊 チェック内容をExcelファイルに出力する
+            </button>
+
+            <div class="section">
+                <h2><span class="icon">✅</span>★<span class="en-num">IT</span>導入補助金<span class="en-num">2025</span>チェックシート(申請要件確認編)★</h2>
+                
+                <h3>〇申請要件に関する確認事項</h3>
+                <div id="requirements-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="requirements-progress-fill"></div>
+                    </div>
+                    <div id="requirements-count"><span class="en-num">0/25</span> 項目完了</div>
+                </div>
+                <div id="requirements-items" style="font-size: 0.85em;">
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">事業実施場所が日本国内であること</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">交付申請時点において、日本国内で事業を営む法人又は個人事業主であること</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">中小企業・小規模事業者等に該当すること</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">交付申請時点で、申請者が事業を営んでいること</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">直前期又は直前年度の売上高が<span class="en-num">0</span>円でないこと(創業・第二創業後間もない場合等は除く)</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">次の各号のいずれにも該当しないこと:① 大企業(みなし大企業を含む)② 発行済株式の総数又は出資価格の総額の<span class="en-num">2</span>分の<span class="en-num">1</span>以上を同一の大企業が所有している法人 ③ 発行済株式の総数又は出資価格の総額の<span class="en-num">3</span>分の<span class="en-num">2</span>以上を大企業が所有している法人 ④ 大企業の役員又は職員を兼ねている者が役員総数の<span class="en-num">2</span>分の<span class="en-num">1</span>以上を占めている法人</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">税務申告を<span class="en-num">2</span>期以上行っていること(個人事業主は<span class="en-num">2</span>年)又は開業・設立届出を税務署に提出していること</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">直近<span class="en-num">2</span>年間の法人税等(個人事業主は所得税等)を完納していること</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">本補助金に関する調査に協力すること</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">本補助金で取得した資産等を、補助事業完了後も継続的に活用する予定であること</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">本補助金で実施する事業について、申請者において実質的に負担する経費が補助対象経費総額の<span class="en-num">2</span>分の<span class="en-num">1</span>を超えること</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">本事業により作成・取得・改良する資産の減価償却期間が、補助事業完了後<span class="en-num">3</span>年以上であること</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">補助金交付決定通知後に補助事業を開始すること</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">補助事業実施期間内に事業を完了すること</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">事業実施効果報告等の各種報告を行うこと</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title"><span class="en-num">gBizID</span>プライムアカウントを取得していること</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title"><span class="en-num">SECURITY ACTION</span>の宣言を行っていること</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title"><span class="en-num">IT</span>戦略ナビ<span class="en-num">with</span>において経営チェックを行っていること</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">交付決定を受けた補助金について、重複する経費に対し国(独法等を含む)の他の補助金・助成金の交付決定を受けていない、又は受ける予定がないこと</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">反社会的勢力に該当せず、今後も該当する予定がないこと</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">法令に基づく各種規制等について、許認可等が必要な事業を実施する場合は、申請時までに当該許認可等を受けていること</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">各種法令等を遵守すること</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">風営法の適用を受ける事業を営んでいる場合は、同法第<span class="en-num">23</span>条第<span class="en-num">1</span>項の許可を受け、かつ、同法及び同法施行規則の規定に違反する行為を行っていないこと</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">事業計画期間において、給与支給総額を年率平均<span class="en-num">1.5%</span>以上増加させること(【通常枠】のみ)</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('requirements')">
+                            <div class="item-content">
+                                <div class="item-title">事業計画期間において、事業場内最低賃金を地域別最低賃金+<span class="en-num">30</span>円以上の水準にすること(【通常枠】のみ)</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div id="requirements-result" class="judgment-result" style="display: none;"></div>
+
+                <h3>〇申請作業に必要なもの</h3>
+                <div id="documents-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="documents-progress-fill"></div>
+                    </div>
+                    <div id="documents-count"><span class="en-num">0/10</span> 項目完了</div>
+                </div>
+                <div id="documents-items" style="font-size: 0.85em;">
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('documents')">
+                            <div class="item-content">
+                                <div class="item-title">履歴事項全部証明書(申請から遡って<span class="en-num">3</span>か月以内の日付で発行されたもの)</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('documents')">
+                            <div class="item-content">
+                                <div class="item-title">法人税納税証明書(その<span class="en-num">1</span>又はその<span class="en-num">2</span>)(申請から遡って<span class="en-num">3</span>か月以内の日付で発行されたもの)</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('documents')">
+                            <div class="item-content">
+                                <div class="item-title">決算書(直近<span class="en-num">2</span>期分)※設立<span class="en-num">1</span>期目や<span class="en-num">2</span>期目の場合は、現在までの期間分</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('documents')">
+                            <div class="item-content">
+                                <div class="item-title">賃金台帳等(直近<span class="en-num">1</span>か月分)</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('documents')">
+                            <div class="item-content">
+                                <div class="item-title"><span class="en-num">gBizID</span>プライムアカウントのアカウント<span class="en-num">ID</span></div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('documents')">
+                            <div class="item-content">
+                                <div class="item-title"><span class="en-num">SECURITY ACTION</span>の自己宣言<span class="en-num">ID</span></div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('documents')">
+                            <div class="item-content">
+                                <div class="item-title"><span class="en-num">IT</span>戦略ナビ<span class="en-num">with</span>の結果<span class="en-num">URL</span></div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('documents')">
+                            <div class="item-content">
+                                <div class="item-title">導入予定の<span class="en-num">IT</span>ツールに関する説明書・カタログ・<span class="en-num">WEB</span>サイト<span class="en-num">URL</span>等</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('documents')">
+                            <div class="item-content">
+                                <div class="item-title">事業計画書</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('documents')">
+                            <div class="item-content">
+                                <div class="item-title">実績報告に必要となる証拠書類等(契約書、納品書、請求書、振込証明書等)</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div id="documents-result" class="judgment-result" style="display: none;"></div>
+
+                <h3>〇申請におけるご理解いただきたい留意事項</h3>
+                <div id="understanding-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="understanding-progress-fill"></div>
+                    </div>
+                    <div id="understanding-count"><span class="en-num">0/15</span> 項目完了</div>
+                </div>
+                <div id="understanding-items" style="font-size: 0.85em;">
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('understanding')">
+                            <div class="item-content">
+                                <div class="item-title">補助金の交付決定を受ける前に発注・契約・支払等を行った場合は、補助対象外となることを理解している</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('understanding')">
+                            <div class="item-content">
+                                <div class="item-title">申請内容に虚偽があった場合や、事業計画を大幅に変更する場合は、採択取消しや交付決定取消し、補助金返還命令等の対象となる可能性があることを理解している</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('understanding')">
+                            <div class="item-content">
+                                <div class="item-title">事業計画期間中及び補助事業完了後に各種報告(実施効果報告等)が必要であることを理解している</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('understanding')">
+                            <div class="item-content">
+                                <div class="item-title">補助金で取得した資産については、一定期間は処分が制限されることを理解している</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('understanding')">
+                            <div class="item-content">
+                                <div class="item-title">補助金交付後であっても、会計検査院による会計実地検査の対象となる可能性があることを理解している</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('understanding')">
+                            <div class="item-content">
+                                <div class="item-title">本事業の遂行により知り得た秘密について、事業完了後も含めて第三者に漏らさないことを理解している</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('understanding')">
+                            <div class="item-content">
+                                <div class="item-title">国・独立行政法人等が直接実施する他の制度(補助金、委託費等)との重複や、国費により造成された基金による助成との重複がないことを理解している</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('understanding')">
+                            <div class="item-content">
+                                <div class="item-title">事業計画の策定にあたり、<span class="en-num">IT</span>導入支援事業者から必要な情報提供及び助言を受けることを理解している</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('understanding')">
+                            <div class="item-content">
+                                <div class="item-title">採択・交付決定を保証するものではないことを理解している</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('understanding')">
+                            <div class="item-content">
+                                <div class="item-title">交付申請及び各種報告書等の作成・提出は、事業者自身が行うことを理解している(<span class="en-num">IT</span>導入支援事業者による代理申請は不可)</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('understanding')">
+                            <div class="item-content">
+                                <div class="item-title">補助事業者は、事業実施完了後も継続的に<span class="en-num">IT</span>ツールを利用することを理解している</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('understanding')">
+                            <div class="item-content">
+                                <div class="item-title">本事業の目的・趣旨を理解した上で、適正に事業を実施することを理解している</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('understanding')">
+                            <div class="item-content">
+                                <div class="item-title">事業実施期間中又は実施後において、国が行う調査等に協力することを理解している</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('understanding')">
+                            <div class="item-content">
+                                <div class="item-title">補助事業で取得した資産等については、善良な管理者の注意をもって管理し、補助金の交付の目的に従って、その効率的運用を図ることを理解している</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="checklist-item">
+                        <label>
+                            <input type="checkbox" onchange="updateProgress('understanding')">
+                            <div class="item-content">
+                                <div class="item-title">補助事業終了後、事業実施効果等について、<span class="en-num">3</span>年間の効果報告が必要となることを理解している</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div id="understanding-result" class="judgment-result" style="display: none;"></div>
+                
+                <div class="copyright">
+                    © <span class="en-num">2025 Tatsuo Satou</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 交付申請内容入力編 -->
+        <div id="application" class="tab-content">
+            <button class="excel-export-btn" onclick="exportToExcel('application')">
+                📊 チェック内容をExcelファイルに出力する
+            </button>
+
+            <div class="section">
+                <h2><span class="icon">📝</span>★<span class="en-num">IT</span>導入補助金<span class="en-num">2025</span>チェックシート(交付申請内容入力編)★</h2>
+                <div style="font-size: 0.9em; margin-bottom: 20px;">＜各チェック項目にご留意いただきながら交付申請内容のご入力をお願いいたします＞</div>
+                
+                <div id="application-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="application-progress-fill"></div>
+                    </div>
+                    <div id="application-count"><span class="en-num">0/48</span> 項目完了</div>
+                </div>
+
+                <table class="checklist-table" id="application-table">
+                    <thead>
+                        <tr>
+                            <th class="check-col">チェック☑</th>
+                            <th class="no-col"><span class="en-num">No</span></th>
+                            <th>チェック項目</th>
+                            <th>チェック内容</th>
+                            <th>よくある間違い・留意点等</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="5" style="background: #e8f4f8; font-weight: bold; text-align: center;">基本情報(交付申請の手引き p39~41)</td></tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">①</td>
+                            <td>事業者名</td>
+                            <td>「履歴事項全部証明書」通りに記載がされておりますか<br>→商号の名称を転記</td>
+                            <td>・屋号(株式会社・有限会社等)の記載が抜けている</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">②</td>
+                            <td>事業者名フリガナ</td>
+                            <td>事業者名の正式なフリガナとなっていますか</td>
+                            <td>・屋号(株式会社・有限会社等)のフリガナ記載が抜けている</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">③</td>
+                            <td>本店所在地:番地:ビルマンション名等</td>
+                            <td>「履歴事項全部証明書」通りに記載がされておりますか<br>→所在地の記載を転記</td>
+                            <td>・丁目・番地を漢数字ではなく算用数字で記載<br>・ビル名が書かれていないのに記載</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">④</td>
+                            <td>設立年月日</td>
+                            <td>「履歴事項全部証明書」通りに記載がされておりますか<br>→会社設立年月日の日付を転記</td>
+                            <td>・和暦→西暦変換が間違っている<br>・会社設立ではなく会社企業の日付を記載している</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">⑤</td>
+                            <td>資本金</td>
+                            <td>「履歴事項全部証明書」通りに記載がされておりますか<br>→資本金の金額を円単位に変換して転記</td>
+                            <td>・円単位で記載していない<br>・履歴事項全部証明書と一致していない</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">⑥</td>
+                            <td>従業員数:正規雇用</td>
+                            <td>現時点で正規雇用している従業員数を記載</td>
+                            <td>・役員は含みません<br>・0人でも入力可能</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">⑦</td>
+                            <td>従業員数:その他</td>
+                            <td>現時点での正規雇用・契約社員・パートアルバイト・派遣以外の人数を記載</td>
+                            <td>・0人でも入力可能</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">⑧</td>
+                            <td>事業内容</td>
+                            <td>必須記載事項が記載されているか(255文字以内)<br>1.自社の事業内容<br>2.現状どのような課題があり、今回導入するITツールでどう解決できるか<br>3.導入後にどのように活用し、効果を見込むかを具体的に記載</td>
+                            <td>・業務内容に詳しくない人が見ても理解いただける内容となっているか<br>・申請類型と申請ITツールの機能に見合う内容になっているか<br>・ITツールを導入することで事業(社内外で)をどう変革していくか</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">⑨</td>
+                            <td>決算月</td>
+                            <td>「納税証明書」通りに記載されているか</td>
+                            <td>・「納税証明書」記載の決算月を入力下さい</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">⑩</td>
+                            <td>担当者携帯番号</td>
+                            <td>SMS受信可能な携帯電話番号が記載されているか</td>
+                            <td>・申請の最終段階でSMS認証があります</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">⑪</td>
+                            <td>代表者・役員数</td>
+                            <td>「履歴事項全部証明書」通りに記載されていますか<br>→役員に関する事項に記載された代表者を含めた人数</td>
+                            <td>代表者を含めた役員数を記載<br>※代表者が複数いる場合は重複カウントしないで下さい<br>※監査役も人数にカウントしてください</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">⑫</td>
+                            <td>代表者役職</td>
+                            <td>「履歴事項全部証明書」通りに記載されているか<br>→役員に関する事項通りに代表者役職を転記</td>
+                            <td>・呼称ではなく記載された正式名称となっているか<br>例)○代表取締役<br>×代表取締役社長</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">⑬</td>
+                            <td>役員情報</td>
+                            <td>代表者以外の上位10人までの役員情報が記載されていますか</td>
+                            <td>・⑨で記載した代表者の氏名は記載不要です<br>・監査役の氏名も必要<br>・役職は「履歴事項全部証明書」通りに記載して下さい<br>例)○取締役<br>×専務取締役</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">⑭</td>
+                            <td>過去年度交付決定</td>
+                            <td>下記の交付を受けている場合は「有」を選択<br>→2021年~2023年のIT導入補助金の交付を受けている</td>
+                            <td>・ものづくり補助金等、他の経産省系補助金の交付を受けていても「無」を選択下さい</td>
+                        </tr>
+
+                        <tr><td colspan="5" style="background: #e8f4f8; font-weight: bold; text-align: center;">SecurityAction宣言(交付申請の手引き p42)</td></tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">⑮</td>
+                            <td>自己宣言ID</td>
+                            <td>4から始まる11桁の自己宣言IDが入力されているか</td>
+                            <td>・自己宣言IDではなく、間違って【利用者番号】を入力していないか</td>
+                        </tr>
+
+                        <tr><td colspan="5" style="background: #e8f4f8; font-weight: bold; text-align: center;">IT戦略ナビwith(交付申請の手引き p43)</td></tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">⑯</td>
+                            <td>IT戦略ナビwith</td>
+                            <td>gbizIDプライムを利用して事業者登録を行った上でIT戦略ナビwithを実施しているか</td>
+                            <td>・事業者登録をせずにIT戦略ナビwithを行った場合は加点対象とはなりませんので注意が必要です<br>事業者登録後に再実施もNG か?</td>
+                        </tr>
+
+                        <tr><td colspan="5" style="background: #e8f4f8; font-weight: bold; text-align: center;">財務情報(交付申請の手引き p45)</td></tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">⑰</td>
+                            <td>前々期の決算数値を持っていない場合はこちらにチェック</td>
+                            <td>設立間もなく前々期データがない場合のみチェック</td>
+                            <td>基本情報の設立年月日を元に確認、審査がされます</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">⑱</td>
+                            <td>従業員数</td>
+                            <td>決算時点の従業員数を記載<br>・正規雇用・契約社員・パートアルバイトの合計<br>・契約社員は除く<br>・従業員がいない場合は役員または事業主数<br>・0人の入力は不可</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">⑲</td>
+                            <td>年間の平均労働時間</td>
+                            <td>1人当たりの年間平均労働時間<br>例)1日8時間×月22日×年12ヶ月=2,112時間<br>※派遣社員やパートアルバイトが多い場合は時間が少なることもあります</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">⑳</td>
+                            <td>売上高/粗利/営業利益/経常利益/減価償却費</td>
+                            <td>円単位で入力がされているか<br>前期決算書記載の数字を正確にご入力下さい<br>粗利>営業利益となるようご入力ください<br>円単位まで相違なく入力されているか<br>※売上額の桁数を入力違いされないように注意が必要です。</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㉑</td>
+                            <td>資本金または準備金</td>
+                            <td>円単位で入力がされているか<br>資本金が無い組織形態の場合、資本金に該当する費目の金額を入力<br>例)社会福祉法人→「基本金」<br>※基本情報④の資本金と一致していること</td>
+                            <td></td>
+                        </tr>
+
+                        <tr><td colspan="5" style="background: #e8f4f8; font-weight: bold; text-align: center;">【通常枠】経営状況(交付申請の手引き p46)</td></tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㉑</td>
+                            <td>経営意欲</td>
+                            <td>前向きな経営意欲となっているか</td>
+                            <td>事業の拡大に積極的な経営意欲を選択しているか</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㉒</td>
+                            <td>事業の強み</td>
+                            <td>自社で該当する強みが全て選択されているか</td>
+                            <td>強みは5項目以上選択して下さい。</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㉓</td>
+                            <td>事業の弱み</td>
+                            <td>自社で課題となる弱み選択されているか</td>
+                            <td>弱みは事業内容で記載した内容(課題)と食い違っていないか</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㉔</td>
+                            <td>ITツール投資</td>
+                            <td>過去にIT投資を行っている内容の選択となっているか</td>
+                            <td>これまでも積極的なIT投資を行っている内容となっているか<br>※IT投資を行っていないはNG</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㉕</td>
+                            <td>ITツール投資(年間平均投資額)</td>
+                            <td>IT投資をしている内容となっているか</td>
+                            <td>前期売上額の0.5%~1%を目安として年間平均投資額が入力されているか</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㉖</td>
+                            <td>IT投資・活用の状況(活用の状況)</td>
+                            <td>導入したITを積極活用している上での更なる投資となっているか</td>
+                            <td>すでにITを積極活用している上で今回更なる拡張をする内容になっているか</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㉗</td>
+                            <td>IT投資・プロセス</td>
+                            <td>現状のIT投資について該当項目を全て選択しているか</td>
+                            <td>現状のIT投資について該当項目を全て選択しているか</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㉘</td>
+                            <td>セキュリティの状況</td>
+                            <td>自社のセキュリティ取組状況が選択されているか</td>
+                            <td>パソコンやサーバなどには、IDやパスワードを設け情報セキュリティ管理を行っている内容が選択されているか</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㉙</td>
+                            <td>期待効果(プロセス)</td>
+                            <td>今回導入するIT投資で期待する効果が選択されているか</td>
+                            <td>今回導入するIT投資で期待する効果が選択されているか<br>※「わからない」はNG</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㉚</td>
+                            <td>期待効果(強化部門、部署、業務内容)</td>
+                            <td>今回導入するIT投資がどの部門で効果が期待されるかを選択</td>
+                            <td>今回導入するIT投資がどの部門で効果が期待されるかを選択<br>※「わからない」はNG</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㉛</td>
+                            <td>期待効果(事業変革)</td>
+                            <td>IT投資にもたらされる事業変革が何かを選択</td>
+                            <td>事業全体(製品やサービスの質等々)でどう効果が期待されるかを選択</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㉜</td>
+                            <td>将来目標</td>
+                            <td>期待効果によりどのような将来目標をされているかを選択</td>
+                            <td>期待効果と齟齬のない選択となっているか</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㉝</td>
+                            <td>社内データ連携</td>
+                            <td>導入したITでどう社内連携していくかが選択されているか</td>
+                            <td>導入したITでどう社内連携していくかが選択されているか<br>※インボイス対応関連ソフトの場合は<br>「人事と会計であるとか、部門間・業務プロセス間の情報連携」<br>※「予定はない」「わからない」はNG</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㉞</td>
+                            <td>社外データ連携</td>
+                            <td>導入したITでどう社外連携していくかが選択されているか</td>
+                            <td>導入したITでどう社外連携していくかが選択されているか<br>※インボイス対応関連ソフトの場合は<br>「税理士や社労士、コンサルなどとの情報連携」<br>※「予定はない」「わからない」はNG</td>
+                        </tr>
+
+                        <tr><td colspan="5" style="background: #e8f4f8; font-weight: bold; text-align: center;">【インボイス枠】経営状況(交付申請の手引き p48)</td></tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㉟</td>
+                            <td>経営意欲</td>
+                            <td>前向きな経営意欲となっているか</td>
+                            <td>事業の拡大に積極的な経営意欲を選択しているか</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㊱</td>
+                            <td>セキュリティの状況</td>
+                            <td>自社のセキュリティ取組状況が選択されているか</td>
+                            <td>パソコンやサーバなどには、IDやパスワードを設け情報セキュリティ管理を行っている内容を選択する必要があります</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㊲</td>
+                            <td>将来目標</td>
+                            <td>前向きな将来目標となっているか</td>
+                            <td>事業の拡大や利益の確保等、前向きな将来目標の選択となっているか</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㊳</td>
+                            <td>インボイスに対するIT投資状況</td>
+                            <td>積極的なIT投資を行っている内容の選択となっているか</td>
+                            <td>これまで他分野へのIT投資はしているが、今回インボイス対応のために本補助金を活用する内容としているか</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㊴</td>
+                            <td>電子化する事務範囲</td>
+                            <td>今回導入するITツールで電子化する事務内容を選択</td>
+                            <td>派遣社員やパートアルバイトが多い場合は時間が少なくなることもあります</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㊵</td>
+                            <td>インボイス対応に投資する事務</td>
+                            <td>インボイス対応についてが該当項目が全て選択されているか</td>
+                            <td>インボイス対応する該当事務を全て選択されているか</td>
+                        </tr>
+
+                        <tr><td colspan="5" style="background: #e8f4f8; font-weight: bold; text-align: center;">必要書類の添付(交付申請の手引き p52)※個人事業主はp51</td></tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㊶</td>
+                            <td>履歴事項全部証明書</td>
+                            <td>直近3ヶ月以内に発行されたものであるか<br>履歴事項全部証明書で間違いないか(現在事項全部証明書ではないか)</td>
+                            <td>添付時にファイル名を「履歴事項全部証明書」にして添付</td>
+                        </tr>
+                        <tr>
+                            <td class="check-col"><input type="checkbox" onchange="updateProgress('application')"></td>
+                            <td class="no-col">㊷</td>
+                            <td>納税証明書</td>
+                            <td>法人税納税証明書(その1またはその2)となっているか<br>直近年度分の法人税納税証明書であるか、都道府県等の事業税ではないか</td>
+                            <td>添付時にファイル名を「法人税納税証明書(その1or その2)」にして添付</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div id="application-result" class="judgment-result" style="display: none;"></div>
+                
+                <div class="copyright">
+                    © <span class="en-num">2025 Tatsuo Satou</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyEmailAndNotify() {
+            const email = 'hojosei@konicaminolta.com';
+            
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(function() {
+                    showCopyNotification();
+                }).catch(function(err) {
+                    fallbackCopy(email);
+                });
+            } else {
+                fallbackCopy(email);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showCopyNotification();
+            } catch (err) {
+                alert('メールアドレス: ' + text);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function showCopyNotification() {
+            const notification = document.createElement('div');
+            notification.className = 'email-copied';
+            notification.textContent = 'メールアドレスをコピーしました!\nhojosei@konicaminolta.com';
+            notification.style.whiteSpace = 'pre-line';
+            document.body.appendChild(notification);
+            
+            setTimeout(function() {
+                document.body.removeChild(notification);
+            }, 2000);
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[onclick="showTab('${tabName}')"]`).classList.add('active');
+            
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        function updateProgress(category) {
+            let checkboxes, resultDiv, progressFill, countDiv, totalCount;
+
+            if (category === 'application') {
+                checkboxes = document.querySelectorAll('#application input[type="checkbox"]');
+                resultDiv = document.getElementById('application-result');
+                progressFill = document.getElementById('application-progress-fill');
+                countDiv = document.getElementById('application-count');
+                totalCount = 48;
+            } else if (category === 'requirements') {
+                checkboxes = document.querySelectorAll('#requirements-items input[type="checkbox"]');
+                resultDiv = document.getElementById('requirements-result');
+                progressFill = document.getElementById('requirements-progress-fill');
+                countDiv = document.getElementById('requirements-count');
+                totalCount = 25;
+            } else if (category === 'documents') {
+                checkboxes = document.querySelectorAll('#documents-items input[type="checkbox"]');
+                resultDiv = document.getElementById('documents-result');
+                progressFill = document.getElementById('documents-progress-fill');
+                countDiv = document.getElementById('documents-count');
+                totalCount = 10;
+            } else if (category === 'understanding') {
+                checkboxes = document.querySelectorAll('#understanding-items input[type="checkbox"]');
+                resultDiv = document.getElementById('understanding-result');
+                progressFill = document.getElementById('understanding-progress-fill');
+                countDiv = document.getElementById('understanding-count');
+                totalCount = 15;
+            }
+
+            const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+            const progress = totalCount > 0 ? (checkedCount / totalCount) * 100 : 0;
+
+            if (progressFill) {
+                progressFill.style.width = `${progress}%`;
+            }
+            if (countDiv) {
+                countDiv.innerHTML = `<span class="en-num">${checkedCount}/${totalCount}</span> 項目完了`;
+            }
+
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'judgment-result';
+
+            if (checkedCount === totalCount && totalCount > 0) {
+                switch (category) {
+                    case 'requirements':
+                        resultDiv.innerHTML = '判定結果「◎」→<span class="en-num">IT</span>導入補助金の申請要件を全て満たしています';
+                        resultDiv.classList.add('result-excellent');
+                        break;
+                    case 'documents':
+                        resultDiv.innerHTML = '判定結果「◎」→すぐに<span class="en-num">IT</span>導入補助金の申請着手が可能です';
+                        resultDiv.classList.add('result-excellent');
+                        break;
+                    case 'understanding':
+                        resultDiv.innerHTML = '判定結果「◎」→全てご理解いただけましたので<span class="en-num">IT</span>導入補助金の申請は問題ございません';
+                        resultDiv.classList.add('result-excellent');
+                        break;
+                    case 'application':
+                        resultDiv.innerHTML = '判定結果「◎」→全てチェックが完了いたしました';
+                        resultDiv.classList.add('result-excellent');
+                        break;
+                }
+            } else {
+                switch (category) {
+                    case 'requirements':
+                        resultDiv.innerHTML = '判定結果「×」→<span class="en-num">IT</span>導入補助金の申請要件外です';
+                        resultDiv.classList.add('result-error');
+                        break;
+                    case 'documents':
+                        resultDiv.innerHTML = '判定結果「△」→<span class="en-num">IT</span>導入補助金の申請着手に<span class="en-num">2~3</span>週間程の期間を要します';
+                        resultDiv.classList.add('result-warning');
+                        break;
+                    case 'understanding':
+                        resultDiv.innerHTML = '判定結果「×」→全てご理解いただかないと<span class="en-num">IT</span>導入補助金に申請出来ません';
+                        resultDiv.classList.add('result-error');
+                        break;
+                    case 'application':
+                        resultDiv.innerHTML = '判定結果「△」→全てのチェックが完了しておりませんので今一度ご確認ください';
+                        resultDiv.classList.add('result-warning');
+                        break;
+                }
+            }
+        }
+
+        function exportToExcel(tabName) {
+            let data = [];
+            let fileName = '';
+
+            if (tabName === 'requirements') {
+                fileName = 'IT導入補助金2025_申請要件確認編.xlsx';
+                
+                // 申請要件に関する確認事項
+                data.push(['★IT導入補助金2025チェックシート(申請要件確認編)★']);
+                data.push([]);
+                data.push(['〇申請要件に関する確認事項']);
+                data.push(['No', 'チェック', '確認事項']);
+                
+                const requirementsItems = document.querySelectorAll('#requirements-items .checklist-item');
+                requirementsItems.forEach((item, index) => {
+                    const checkbox = item.querySelector('input[type="checkbox"]');
+                    const title = item.querySelector('.item-title').textContent;
+                    data.push([index + 1, checkbox.checked ? '✓' : '', title]);
+                });
+
+                data.push([]);
+                data.push(['〇申請作業に必要なもの']);
+                data.push(['No', 'チェック', '必要書類']);
+                
+                const documentsItems = document.querySelectorAll('#documents-items .checklist-item');
+                documentsItems.forEach((item, index) => {
+                    const checkbox = item.querySelector('input[type="checkbox"]');
+                    const title = item.querySelector('.item-title').textContent;
+                    data.push([index + 1, checkbox.checked ? '✓' : '', title]);
+                });
+
+                data.push([]);
+                data.push(['〇申請におけるご理解いただきたい留意事項']);
+                data.push(['No', 'チェック', '留意事項']);
+                
+                const understandingItems = document.querySelectorAll('#understanding-items .checklist-item');
+                understandingItems.forEach((item, index) => {
+                    const checkbox = item.querySelector('input[type="checkbox"]');
+                    const title = item.querySelector('.item-title').textContent;
+                    data.push([index + 1, checkbox.checked ? '✓' : '', title]);
+                });
+
+            } else if (tabName === 'application') {
+                fileName = 'IT導入補助金2025_交付申請内容入力編.xlsx';
+                
+                data.push(['★IT導入補助金2025チェックシート(交付申請内容入力編)★']);
+                data.push([]);
+                data.push(['No', 'チェック', 'チェック項目', 'チェック内容', 'よくある間違い・留意点等']);
+                
+                const rows = document.querySelectorAll('#application-table tbody tr');
+                rows.forEach(row => {
+                    const cells = row.querySelectorAll('td');
+                    if (cells.length === 5) {
+                        const checkbox = cells[0].querySelector('input[type="checkbox"]');
+                        const no = cells[1].textContent.trim();
+                        const item = cells[2].textContent.trim();
+                        const content = cells[3].textContent.trim();
+                        const notes = cells[4].textContent.trim();
+                        
+                        if (checkbox) {
+                            data.push([no, checkbox.checked ? '✓' : '', item, content, notes]);
+                        }
+                    } else if (cells.length === 1 || (cells[0] && cells[0].colSpan > 1)) {
+                        data.push([cells[0].textContent.trim()]);
+                    }
+                });
+            }
+
+            // Excelファイルを作成
+            const ws = XLSX.utils.aoa_to_sheet(data);
+            
+            // 列幅を設定
+            const colWidths = [
+                { wch: 8 },   // No
+                { wch: 10 },  // チェック
+                { wch: 30 },  // 項目
+                { wch: 50 },  // 内容
+                { wch: 50 }   // 備考
+            ];
+            ws['!cols'] = colWidths;
+
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'チェックシート');
+            
+            // ファイルをダウンロード
+            XLSX.writeFile(wb, fileName);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress('requirements');
+            updateProgress('documents');
+            updateProgress('understanding');
+            updateProgress('application');
+        });
+    </script>
+</body>
+</html>
